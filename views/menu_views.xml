@@ -3,6 +3,7 @@
     <menuitem id="menu_patient_wallet_root" name="Wallet Pacientes" sequence="30" action="action_patient_wallet_account" web_icon="cs_purse_pocket,static/description/icon.png"/>
 
     <menuitem id="menu_patient_wallet_accounts" name="Cuentas" parent="menu_patient_wallet_root" action="action_patient_wallet_account" sequence="10"/>
+    <menuitem id="menu_patient_wallet_balances" name="Saldos por paciente" parent="menu_patient_wallet_root" action="action_patient_wallet_balances" sequence="15"/>
     <menuitem id="menu_patient_wallet_moves" name="Movimientos" parent="menu_patient_wallet_root" action="action_patient_wallet_move" sequence="20"/>
     <menuitem id="menu_patient_wallet_fundings" name="Recargas" parent="menu_patient_wallet_root" action="action_patient_wallet_funding" sequence="30"/>
     <menuitem id="menu_patient_wallet_allocations" name="Imputaciones" parent="menu_patient_wallet_root" action="action_patient_wallet_expense_allocation" sequence="40"/>

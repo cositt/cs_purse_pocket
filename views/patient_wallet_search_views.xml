@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_patient_wallet_account_search" model="ir.ui.view">
+        <field name="name">patient.wallet.account.search</field>
+        <field name="model">patient.wallet.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id" string="Paciente"/>
+                <field name="name" string="Referencia"/>
+                <separator/>
+                <filter name="open" string="Abiertos" domain="[('state', '=', 'open')]"/>
+                <filter name="closed" string="Cerrados" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="with_balance" string="Con saldo a favor" domain="[('balance', '>', 0)]"/>
+                <filter name="negative_balance" string="Saldo negativo" domain="[('balance', '&lt;', 0)]"/>
+                <group>
+                    <filter name="group_company" string="Compañía" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_patient_wallet_move_search" model="ir.ui.view">
+        <field name="name">patient.wallet.move.search</field>
+        <field name="model">patient.wallet.move</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="account_id" string="Paciente / monedero"/>
+                <field name="description"/>
+                <separator/>
+                <filter name="inbound" string="Entradas" domain="[('direction', '=', 'in')]"/>
+                <filter name="outbound" string="Salidas" domain="[('direction', '=', 'out')]"/>
+                <group>
+                    <filter name="group_account" string="Monedero" context="{'group_by': 'account_id'}"/>
+                    <filter name="group_type" string="Tipo" context="{'group_by': 'move_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_patient_wallet_funding_search" model="ir.ui.view">
+        <field name="name">patient.wallet.funding.search</field>
+        <field name="model">patient.wallet.funding</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id" string="Paciente"/>
+                <field name="payer_id" string="Pagador"/>
+                <field name="name"/>
+                <group>
+                    <filter name="group_patient" string="Paciente" context="{'group_by': 'patient_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_patient_wallet_expense_allocation_search" model="ir.ui.view">
+        <field name="name">patient.wallet.expense.allocation.search</field>
+        <field name="model">patient.wallet.expense.allocation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="line_ids" string="Paciente"
+                       filter_domain="[('line_ids.patient_id', 'ilike', self)]"/>
+                <field name="description"/>
+                <group>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_patient_wallet_statement_search" model="ir.ui.view">
+        <field name="name">patient.wallet.statement.search</field>
+        <field name="model">patient.wallet.statement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="patient_id" string="Paciente"/>
+                <field name="name"/>
+                <group>
+                    <filter name="group_patient" string="Paciente" context="{'group_by': 'patient_id'}"/>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Saldo de cada paciente de un vistazo -->
+    <record id="view_patient_wallet_balance_tree" model="ir.ui.view">
+        <field name="name">patient.wallet.account.balance.tree</field>
+        <field name="model">patient.wallet.account</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="patient_id"
+                  decoration-danger="balance &lt; 0" decoration-muted="state == 'closed'">
+                <field name="patient_id"/>
+                <field name="name" optional="show"/>
+                <field name="balance" sum="Total"/>
+                <field name="last_move_date" optional="show"/>
+                <field name="company_id" optional="show"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_patient_wallet_balances" model="ir.actions.act_window">
+        <field name="name">Saldos por paciente</field>
+        <field name="res_model">patient.wallet.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_patient_wallet_balance_tree')}),
+            (0, 0, {'view_mode': 'form'})]"/>
+        <field name="search_view_id" ref="view_patient_wallet_account_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+    </record>
+</odoo>
