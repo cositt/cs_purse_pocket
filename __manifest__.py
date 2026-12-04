@@ -1,6 +1,6 @@
 {
     "name": "CS Patient Wallet",
-    "version": "19.0.2.1.0",
+    "version": "19.0.2.2.0",
     "summary": "Fondos de terceros para pacientes con wallet interno",
     "category": "Accounting",
     "author": "Cositt Technologies",
@@ -26,6 +26,7 @@
         "views/res_config_settings_views.xml",
         "wizards/expense_allocation_wizard_views.xml",
         "wizards/statement_generate_wizard_views.xml",
+        "views/patient_wallet_search_views.xml",
         "views/menu_views.xml"
     ],
     "installable": True,

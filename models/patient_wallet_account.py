@@ -11,6 +11,7 @@ class PatientWalletAccount(models.Model):
     _description = "Patient Wallet Account"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
+    _rec_names_search = ["name", "patient_id.name"]
 
     name = fields.Char(string="Referencia", required=True, copy=False, default=lambda self: _("New"), tracking=True)
     active = fields.Boolean(default=True, index=True)
@@ -71,6 +72,12 @@ class PatientWalletAccount(models.Model):
     _sql_constraints = [
         ("patient_company_unique", "unique(company_id, patient_id)", "Only one wallet per patient and company is allowed."),
     ]
+
+    @api.depends("name", "patient_id.name")
+    def _compute_display_name(self):
+        """«WAL/2026/0001 — Paciente»: the patient is what people recognise."""
+        for rec in self:
+            rec.display_name = f"{rec.name} — {rec.patient_id.name}" if rec.patient_id else rec.name
 
     @api.depends("move_ids.signed_amount", "move_ids.state")
     def _compute_balance(self):
